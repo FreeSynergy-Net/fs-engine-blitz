@@ -19,6 +19,7 @@ mod boxes;
 mod clean;
 mod document;
 mod engine;
+mod fonts;
 mod palette;
 mod profile;
 mod render;

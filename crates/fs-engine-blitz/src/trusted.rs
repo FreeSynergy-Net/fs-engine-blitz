@@ -8,7 +8,7 @@
 
 use fs_core_engine::{AiMark, PromptKind, TrustedLayer};
 
-use crate::boxes::{Look, line, put, put_in};
+use crate::boxes::{LINE, Look, line, put, put_in};
 use crate::palette::Palette;
 
 /// The word of the AI mark.
@@ -42,7 +42,10 @@ pub fn layer(out: &mut String, layer: &TrustedLayer, palette: &Palette) {
                 x,
                 frame.geometry.y(),
                 mark_width,
-                frame.geometry.height().max(1),
+                frame
+                    .geometry
+                    .height()
+                    .clamp(1, u32::try_from(LINE).unwrap_or(18)),
                 AI_MARK,
                 marked,
             );

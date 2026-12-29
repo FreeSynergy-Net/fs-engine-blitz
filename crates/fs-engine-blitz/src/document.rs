@@ -7,6 +7,7 @@
 use fs_core_engine::{Node, Scene, StateFlag};
 
 use crate::boxes::{LINE, Look, line, put, put_in};
+use crate::fonts::FAMILY;
 use crate::palette::Palette;
 
 /// The mark of a selected line.
@@ -24,7 +25,7 @@ pub fn document(scene: &Scene, width: u32, height: u32, palette: &Palette) -> St
         "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><style>\
          html,body{{margin:0;padding:0}}\
          body{{position:relative;width:{width}px;height:{height}px;overflow:hidden;background:{page};color:{ink};\
-         font-family:sans-serif;font-size:14px;line-height:{LINE}px}}\
+         font-family:'{FAMILY}';font-size:14px;line-height:{LINE}px}}\
          .b{{position:absolute;box-sizing:border-box;overflow:hidden;white-space:nowrap}}\
          </style></head><body>{body}</body></html>",
         page = palette.page.css(),

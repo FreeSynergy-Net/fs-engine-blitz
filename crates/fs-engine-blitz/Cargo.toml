@@ -19,6 +19,8 @@ blitz-dom = { version = "0.2", default-features = false }
 blitz-html = { version = "0.2", default-features = false }
 blitz-paint = { version = "0.2", default-features = false }
 blitz-traits = { version = "0.2", default-features = false }
+# The font context Blitz takes (foreign, unchanged): the engine registers its own font, never the fonts of the machine.
+parley = { version = "0.6", default-features = false, features = ["std"] }
 # The 2D canvas abstraction Blitz paints on and its CPU renderer (no GPU, so the same picture on every machine).
 anyrender = "0.6"
 anyrender_vello_cpu = "0.7"

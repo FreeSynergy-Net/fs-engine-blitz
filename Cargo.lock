@@ -582,6 +582,7 @@ dependencies = [
  "fs-core-engine",
  "fs-core-engine-kit",
  "fs-core-engine-theme",
+ "parley",
  "png",
 ]
 

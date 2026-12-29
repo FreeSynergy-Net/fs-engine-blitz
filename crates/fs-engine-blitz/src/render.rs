@@ -20,7 +20,13 @@ pub fn png(html: &str, width: u32, height: u32) -> Result<Vec<u8>, EngineFailure
     if width == 0 || height == 0 {
         return Err(EngineFailure::Other);
     }
-    let mut document = HtmlDocument::from_html(html, DocumentConfig::default());
+    let mut document = HtmlDocument::from_html(
+        html,
+        DocumentConfig {
+            font_ctx: Some(crate::fonts::context()),
+            ..DocumentConfig::default()
+        },
+    );
     document
         .as_mut()
         .set_viewport(Viewport::new(width, height, 1.0, ColorScheme::Light));
