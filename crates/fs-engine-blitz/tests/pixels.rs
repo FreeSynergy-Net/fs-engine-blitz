@@ -29,14 +29,15 @@ impl Picture {
     }
 
     fn at(&self, x: u32, y: u32) -> [u8; 3] {
-        let start = ((y * self.width + x) * 4) as usize;
+        let start = usize::try_from((y * self.width + x) * 4).expect("a place in the picture");
         [self.rgba[start], self.rgba[start + 1], self.rgba[start + 2]]
     }
 }
 
 fn hex(text: &str) -> [u8; 3] {
-    let n = u32::from_str_radix(text.trim_start_matches('#'), 16).expect("a colour");
-    [(n >> 16) as u8, (n >> 8) as u8, n as u8]
+    let digits = text.trim_start_matches('#');
+    let part = |at: usize| u8::from_str_radix(&digits[at..at + 2], 16).expect("a colour");
+    [part(0), part(2), part(4)]
 }
 
 fn near(a: [u8; 3], b: [u8; 3]) -> bool {
