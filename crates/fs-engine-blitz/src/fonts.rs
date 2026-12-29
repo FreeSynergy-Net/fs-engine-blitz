@@ -2,7 +2,7 @@
 //! picture is the same picture.
 //!
 //! Pattern: Adapter - a `FontContext` of Blitz's text layer (foreign, unchanged) with the two faces of one family registered from the bytes
-//! of the files in `data/fonts/` and NO system fonts. The licence of the font (Bitstream Vera / DejaVu, free to ship) is in the same folder.
+//! of the files in `data/fonts/` and NO system fonts. The licence of the font (Bitstream Vera and `DejaVu`, free to ship) is in the same folder.
 
 use std::sync::Arc;
 
