@@ -49,7 +49,7 @@ fn a_selected_line_has_the_mark_and_a_disabled_one_is_struck_through() {
     assert!(html(selected).contains("&gt; Open"));
     let mut disabled = words(node(2, "item", (0, 0, 120, 18)), "label", "Save");
     disabled.state = NodeState::default().with(StateFlag::Disabled);
-    assert!(html(disabled).contains("text-decoration:line-through"));
+    assert!(html(disabled).contains("Save<i></i></span>"));
 }
 
 #[test]

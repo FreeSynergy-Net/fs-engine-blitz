@@ -87,17 +87,19 @@ pub fn put(out: &mut String, x: i32, y: i32, width: u32, height: u32, text: &str
     if look.bold {
         style.push_str(";font-weight:bold");
     }
-    if look.struck {
-        style.push_str(";text-decoration:line-through");
-    }
     if look.right {
         style.push_str(";text-align:right");
     }
-    let _ = write!(
-        out,
-        "<div class=\"b\" style=\"{style}\">{}</div>",
-        escape(text)
-    );
+    let text = escape(text);
+    if look.struck && !text.is_empty() {
+        // the rule is a box of its own over the text, not the CSS decoration: the picture row reads it, and every renderer draws a box
+        let _ = write!(
+            out,
+            "<div class=\"b\" style=\"{style}\"><span class=\"s\">{text}<i></i></span></div>"
+        );
+    } else {
+        let _ = write!(out, "<div class=\"b\" style=\"{style}\">{text}</div>");
+    }
 }
 
 /// Writes a box over the whole of `geometry`.

@@ -27,6 +27,8 @@ pub fn document(scene: &Scene, width: u32, height: u32, palette: &Palette) -> St
          body{{position:relative;width:{width}px;height:{height}px;overflow:hidden;background:{page};color:{ink};\
          font-family:'{FAMILY}';font-size:14px;line-height:{LINE}px}}\
          .b{{position:absolute;box-sizing:border-box;overflow:hidden;white-space:nowrap}}\
+         .s{{display:inline-block;position:relative}}\
+         .s i{{position:absolute;left:0;right:0;top:9px;height:1px;background:currentColor}}\
          </style></head><body>{body}</body></html>",
         page = palette.page.css(),
         ink = palette.ink.css(),
