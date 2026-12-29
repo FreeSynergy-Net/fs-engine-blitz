@@ -1,0 +1,13 @@
+# The profile of fs-engine-blitz: what the engine shows of the capability words of the engine contract (yes or no) and the tokens a theme
+# must give for it. The first version draws flat boxes and text in the colours of the theme: the CSS of Blitz could show shadow, rounded
+# corners, gradient and translucency, and these words become `yes` when a painter draws them. There is no 3D scene.
+[capabilities]
+translucency = "no"
+backdrop-blur = "no"
+shadow = "no"
+rounded-corner = "no"
+gradient = "no"
+3d-scene = "no"
+
+[tokens]
+required = ["page", "surface", "bar", "line", "ink", "ink-dim", "accent", "accent-ink", "problem", "problem-ink", "title"]

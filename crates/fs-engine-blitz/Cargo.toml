@@ -1,0 +1,33 @@
+[package]
+name = "fs-engine-blitz"
+description = "The Blitz engine of the FreeSynergy compositor: it draws a checked scene as a document of absolutely placed boxes and renders it with Blitz (CSS, no browser, CPU renderer) to a PNG"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+publish = ["freesynergy"]
+readme = "../../README.md"
+
+[dependencies]
+# The one engine contract (not released yet: local builds and the CI twin patch it by sha).
+fs-core-engine = { version = "0.1.0", registry = "freesynergy" }
+# The reader of the engine profile file.
+fs-core-engine-theme = { version = "0.1.0", registry = "freesynergy" }
+# Blitz (foreign, unchanged): the HTML document with its CSS layout, and the painter of it. Wrapper only, no fork, no patch.
+blitz-dom = { version = "0.2", default-features = false }
+blitz-html = { version = "0.2", default-features = false }
+blitz-paint = { version = "0.2", default-features = false }
+blitz-traits = { version = "0.2", default-features = false }
+# The 2D canvas abstraction Blitz paints on and its CPU renderer (no GPU, so the same picture on every machine).
+anyrender = "0.6"
+anyrender_vello_cpu = "0.7"
+# The PNG writer (foreign, unchanged).
+png = "0.17"
+
+[dev-dependencies]
+# The conformance rows every engine passes.
+fs-core-engine-kit = { version = "0.1.0", registry = "freesynergy" }
+
+# Reads the picture back in the rows (foreign, unchanged).
+png = "0.17"
