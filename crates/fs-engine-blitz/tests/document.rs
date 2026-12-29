@@ -74,3 +74,29 @@ fn the_table_of_blocks_names_what_is_drawn() {
     assert_eq!(BLOCKS.len(), 11);
     assert!(BLOCKS.contains(&"table") && BLOCKS.contains(&"status-line"));
 }
+
+#[test]
+fn a_frame_narrower_than_the_ai_mark_is_covered_by_it_whole() {
+    // a frame of 20 px is narrower than the mark (28 px): the mark is still drawn, over the whole frame, never dropped
+    let root = words(node(1, "text", (0, 0, 20, 54)), "text", "x");
+    let drawn = scene_with_trusted(root, AiMark::Present, None);
+    let page = document(&drawn, 20, 54, &common::palette());
+    let mark = page
+        .find(">AI</div>")
+        .expect("the AI mark of a narrow frame");
+    let box_start = page[..mark].rfind("<div").expect("the mark box");
+    let style = &page[box_start..mark];
+    assert!(
+        style.contains("left:0px") && style.contains("width:20px"),
+        "{style}"
+    );
+    assert!(style.contains("background:#dbe6ff"), "{style}");
+}
+
+#[test]
+fn no_mark_is_drawn_for_a_frame_without_the_ai_mark() {
+    let root = words(node(1, "text", (0, 0, 20, 54)), "text", "x");
+    let drawn = scene_with_trusted(root, AiMark::Absent, None);
+    let page = document(&drawn, 20, 54, &common::palette());
+    assert!(!page.contains(">AI</div>"), "{page}");
+}

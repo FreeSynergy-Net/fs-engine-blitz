@@ -8,7 +8,7 @@
 
 use fs_core_engine::{AiMark, PromptKind, TrustedLayer};
 
-use crate::boxes::{LINE, Look, line, put, put_in};
+use crate::boxes::{Look, line, put, put_in};
 use crate::palette::Palette;
 
 /// The word of the AI mark.
@@ -28,23 +28,24 @@ pub fn layer(out: &mut String, layer: &TrustedLayer, palette: &Palette) {
         put_in(out, frame.geometry, "", bar);
         line(out, frame.geometry, 0, frame.program.as_str(), bar);
         if layer.ai_mark() == Some(AiMark::Present) {
+            // fail closed: the mark is always drawn; a frame narrower than the mark is covered by it whole, never left without it
             let marked = Look::plain(palette.accent_ink).on(palette.accent).bold();
             let width = frame.geometry.width();
-            if let Some(offset) = width.checked_sub(AI_WIDTH) {
-                let x = frame
-                    .geometry
-                    .x()
-                    .saturating_add(i32::try_from(offset).unwrap_or(0));
-                put(
-                    out,
-                    x,
-                    frame.geometry.y(),
-                    AI_WIDTH,
-                    u32::try_from(LINE).unwrap_or(0),
-                    AI_MARK,
-                    marked,
-                );
-            }
+            let mark_width = width.clamp(1, AI_WIDTH);
+            let offset = width.saturating_sub(mark_width);
+            let x = frame
+                .geometry
+                .x()
+                .saturating_add(i32::try_from(offset).unwrap_or(0));
+            put(
+                out,
+                x,
+                frame.geometry.y(),
+                mark_width,
+                frame.geometry.height().max(1),
+                AI_MARK,
+                marked,
+            );
         }
     }
     if let Some(zone) = layer.safe_zone() {
